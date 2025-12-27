@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <title>முதியோர் பாதுகாப்பு டாஷ்போர்டு | Elder Fall Guard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Icons & Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020617;
+      --card-bg: rgba(15, 23, 42, 0.85);
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.25);
+      --danger: #f97373;
+      --danger-soft: rgba(248, 113, 113, 0.25);
+      --glass-border: rgba(148, 163, 184, 0.5);
+      --text-main: #e5e7eb;
+      --text-soft: #9ca3af;
+      --radius-xl: 22px;
+      --radius-pill: 999px;
+      --shadow-strong: 0 30px 80px rgba(15, 23, 42, 0.9);
+      --transition-fast: 0.25s ease;
+      --transition-med: 0.4s cubic-bezier(.4,0,.2,1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Inter", "Noto Sans Tamil", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, #1d2537 0, transparent 50%),
+        radial-gradient(circle at bottom right, #0f172a 0, transparent 55%),
+        var(--bg);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    /* Floating gradient blobs */
+    .blob {
+      position: fixed;
+      filter: blur(70px);
+      opacity: 0.5;
+      z-index: -1;
+    }
+    .blob1 { background: #4f46e5; width: 280px; height: 280px; top: -60px; left: -40px; }
+    .blob2 { background: #ec4899; width: 260px; height: 260px; bottom: -80px; right: 0; }
+    .blob3 { background: #22c55e; width: 220px; height: 220px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top, #4ade80, #16a34a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #022c22;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.6);
+    }
+    .brand-text-main {
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      font-size: 1.1rem;
+    }
+    .brand-text-sub {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    /* language switch */
+    .lang-switch {
+      display: inline-flex;
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+    .lang-btn {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 0.35rem 0.9rem;
+      font-size: 0.8rem;
+      background: transparent;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, #6366f1, #22c55e);
+      color: #020617;
+      font-weight: 600;
+    }
+
+    /* Main layout */
+    .shell {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0 1.5rem 2rem;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero {
+      margin-top: 0.4rem;
+      margin-bottom: 1.6rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(260px, 1fr);
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 4vw, 2.9rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .hero-gradient {
+      background: linear-gradient(120deg, #e5e7eb, #a5b4fc, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      margin-top: 0.7rem;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+    .hero-badges {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .badge {
+      border-radius: var(--radius-pill);
+      padding: 0.25rem 0.7rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .hero-stat {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+    .hero-stat strong {
+      font-size: 1.8rem;
+      display: block;
+      color: #f9fafb;
+    }
+
+    /* grid: monitoring + family/alerts */
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.4fr);
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-strong);
+      padding: 1.4rem 1.5rem 1.6rem;
+      backdrop-filter: blur(22px);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(148,163,184,0.08), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition-med);
+      pointer-events: none;
+    }
+    .card:hover::before { opacity: 1; }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+    .card-title {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-soft);
+    }
+
+    /* monitoring card content */
+    .status-pill {
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid rgba(148,163,184,0.7);
+    }
+    .status-pill span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #f97373;
+    }
+    .status-pill.on span.dot {
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(34,197,94,0.9);
+    }
+
+    .monitor-main-text {
+      font-size: 1.3rem;
+      margin-top: 0.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .monitor-buttons {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-ghost,
+    .btn-danger {
+      border-radius: var(--radius-pill);
+      border: none;
+      padding: 0.75rem 1.3rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #022c22;
+      box-shadow: 0 16px 40px rgba(34,197,94,0.7);
+    }
+    .btn-primary:hover { transform: translateY(-1px) scale(1.02); }
+    .btn-ghost {
+      background: rgba(15,23,42,0.9);
+      color: var(--text-main);
+      border: 1px solid rgba(148,163,184,0.7);
+    }
+    .btn-ghost:hover {
+      background: rgba(30,64,175,0.55);
+      border-color: rgba(129,140,248,0.9);
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #f97373, #ef4444);
+      color: #450a0a;
+      box-shadow: 0 15px 35px rgba(248,113,113,0.7);
+    }
+
+    .sensor-block {
+      margin-top: 0.6rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 14px;
+      background: rgba(15,23,42,0.9);
+      border: 1px dashed rgba(148,163,184,0.7);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sensor-values span {
+      display: inline-block;
+      min-width: 90px;
+    }
+
+    /* alerts and family */
+    .alert-list {
+      margin-top: 0.6rem;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+    .alert-item {
+      background: var(--danger-soft);
+      border-radius: 14px;
+      padding: 0.6rem 0.8rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .alert-item small {
+      color: var(--text-soft);
+      font-size: 0.75rem;
+    }
+    .alert-item a {
+      color: #facc15;
+      text-decoration: none;
+      font-size: 0.78rem;
+    }
+
+    .contact-list {
+      margin-top: 0.7rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .contact-row {
+      background: rgba(15,23,42,0.9);
+      padding: 0.55rem 0.75rem;
+      border-radius: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      border: 1px solid rgba(148,163,184,0.6);
+    }
+
+    /* emergency overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(248,113,113,0.95), rgba(127,29,29,0.98));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+    .overlay.hidden { display: none; }
+    .overlay-card {
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+    }
+    .overlay-title {
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
+    }
+    .overlay-sub {
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+      color: #fee2e2;
+    }
+    .countdown {
+      font-size: 3.8rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 0 40px rgba(254,242,242,0.9);
+    }
+    .overlay-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .overlay-note {
+      margin-top: 0.7rem;
+      font-size: 0.85rem;
+      color: #fee2e2;
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: left; }
+      .hero-stat { text-align: left; }
+      .grid { grid-template-columns: 1fr; }
+      .shell { padding-inline: 1rem; }
+      .top-bar { padding-inline: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-heart-pulse"></i>
+      </div>
+      <div>
+        <div class="brand-text-main">ElderFall Guard</div>
+        <div class="brand-text-sub">Tamil • Family Safety Platform</div>
+      </div>
+    </div>
+
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="ta">தமிழ்</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-text">
+        <h1 class="hero-gradient" id="hero-title">
+          முதியோர் விழுந்தல் பாதுகாப்பு டாஷ்போர்டு
+        </h1>
+        <p class="hero-sub" id="hero-sub">
+          விழுந்ததை கண்டறிந்து 20 வினாடிகளுக்குள் குடும்பத்துக்கு எச்சரிக்கை அனுப்பும் வலை தளம்.
+        </p>
+        <div class="hero-badges">
+          <span class="badge"><i class="fa-solid fa-mobile-screen-button"></i> Web + Mobile Ready</span>
+          <span class="badge"><i class="fa-solid fa-language"></i> தமிழ் / English</span>
+          <span class="badge"><i class="fa-solid fa-bell"></i> Auto Alert in 20s</span>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <span id="stat-label">Live Demo Mode</span>
+        <strong id="stat-main">Grandpa Raj</strong>
+        <span id="stat-sub">Simulated elder profile</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- Monitoring card -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-title" id="monitor-title">MONITORING CENTER</div>
+          <div class="status-pill" id="status-pill">
+            <span class="dot"></span>
+            <span id="status-text">OFFLINE</span>
+          </div>
+        </div>
+        <div class="monitor-main-text" id="monitor-main">
+          கண்காணிப்பு நிறுத்தப்பட்டுள்ளது.
+        </div>
+        <div class="monitor-buttons">
+          <button class="btn-primary" id="toggle-btn">
+            <i class="fa-solid fa-power-off"></i>
+            <span id="toggle-text">கண்காணிப்பு தொடங்கு</span>
+          </button>
+          <button class="btn-ghost" id="test-btn">
+            <i class="fa-solid fa-person-falling"></i>
+            <span id="test-text">விழுந்தல் சோதனை</span>
+          </button>
+          <button class="btn-danger" id="panic-btn">
+            <i class="fa-solid fa-phone-volume"></i>
+            SOS
+          </button>
+        </div>
+        <div class="sensor-block">
+          <div>
+            <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:.13em;" id="sensor-label">
+              SENSOR FEED (SIMULATED)
+            </div>
+            <div class="sensor-values" id="sensor-values">
+              X: 0.00g &nbsp; Y: 0.00g &nbsp; Z: 0.00g
+            </div>
+          </div>
+          <div style="font-size:0.7rem; text-align:right; color:var(--text-soft);">
+            <div id="sim-mode-label">Demo mode</div>
+            <div style="font-size:0.65rem;">Randomized patterns</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Alerts + contacts card -->
+      <article class="card">
+        <div class="card-header">
+          <div class="card-title" id="family-title">FAMILY & ALERTS</div>
+          <i class="fa-solid fa-people-roof" style="color:#a5b4fc;"></i>
+        </div>
+        <div style="display:grid; grid-template-rows:auto auto; gap:1rem;">
+          <div>
+            <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:.13em; color:var(--text-soft);" id="alerts-heading">
+              Latest Alerts
+            </div>
+            <div class="alert-list" id="alert-list"></div>
+          </div>
+          <div>
+            <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:.13em; color:var(--text-soft);" id="contacts-heading">
+              Emergency Contacts
+            </div>
+            <div class="contact-list" id="contact-list">
+              <div class="contact-row">
+                <span>ரவி (மகன்)</span>
+                <span><i class="fa-solid fa-phone"></i> +91-9876543210</span>
+              </div>
+              <div class="contact-row">
+                <span>பிரியா (மகள்)</span>
+                <span><i class="fa-solid fa-phone"></i> +91-8765432109</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Emergency overlay -->
+  <div class="overlay hidden" id="fall-overlay">
+    <div class="overlay-card">
+      <div class="overlay-title" id="overlay-title">நீங்கள் சரியா?</div>
+      <div class="overlay-sub" id="overlay-sub">
+        20 வினாடிகளில் பதில் வராவிட்டால் குடும்பத்திற்கு அவசர எச்சரிக்கை அனுப்பப்படும்.
+      </div>
+      <div class="countdown" id="countdown">20</div>
+      <div class="overlay-actions">
+        <button class="btn-primary" id="ok-btn">
+          ✅ <span id="ok-text">நான் சரி</span>
+        </button>
+        <button class="btn-danger" id="help-btn">
+          📞 <span id="help-text">உதவி அழை</span>
+        </button>
+      </div>
+      <div class="overlay-note" id="overlay-note">
+        Auto alert: SMS + call to family (simulated for demo).
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Text content for Tamil & English
+    const t = {
+      ta: {
+        heroTitle: "முதியோர் விழுந்தல் பாதுகாப்பு டாஷ்போர்டு",
+        heroSub: "விழுந்ததை கண்டறிந்து 20 வினாடிகளுக்குள் குடும்பத்துக்கு எச்சரிக்கை அனுப்பும் வலை தளம்.",
+        statLabel: "நடப்பு டெமோ",
+        statMain: "தாத்தா ராஜ்",
+        statSub: "சாதாரண இந்திய முதியோர் சுயவிவரம்",
+        monitorTitle: "கண்காணிப்பு மையம்",
+        monitorMainOff: "கண்காணிப்பு நிறுத்தப்பட்டுள்ளது.",
+        monitorMainOn: "சென்சார் கண்காணிப்பு இயங்குகிறது.",
+        sensorLabel: "உணர்வி தரவு (கற்பனை)",
+        simMode: "டெமோ நிலை",
+        statusOff: "இயங்கவில்லை",
+        statusOn: "இயங்குகிறது",
+        toggleStart: "கண்காணிப்பு தொடங்கு",
+        toggleStop: "கண்காணிப்பு நிறுத்து",
+        test: "விழுந்தல் சோதனை",
+        familyTitle: "குடும்பம் & எச்சரிக்கைகள்",
+        alertsHeading: "சமீபத்திய எச்சரிக்கைகள்",
+        contactsHeading: "அவசர தொடர்புகள்",
+        overlayTitle: "நீங்கள் சரியா?",
+        overlaySub: "20 வினாடிகளில் பதில் வராவிட்டால் குடும்பத்திற்கு அவசர எச்சரிக்கை அனுப்பப்படும்.",
+        ok: "நான் சரி",
+        help: "உதவி அழை",
+        overlayNote: "டெமோவிற்காக கற்பனை SMS + call only."
+      },
+      en: {
+        heroTitle: "Elder Fall Protection Dashboard",
+        heroSub: "Detects falls and alerts family automatically if no response in 20 seconds.",
+        statLabel: "Current demo",
+        statMain: "Grandpa Raj",
+        statSub: "Typical Indian elder profile",
+        monitorTitle: "Monitoring Center",
+        monitorMainOff: "Monitoring is currently stopped.",
+        monitorMainOn: "Sensor monitoring is actively running.",
+        sensorLabel: "Sensor Feed (Simulated)",
+        simMode: "Demo mode",
+        statusOff: "OFFLINE",
+        statusOn: "LIVE",
+        toggleStart: "Start Monitoring",
+        toggleStop: "Stop Monitoring",
+        test: "Test Fall",
+        familyTitle: "Family & Alerts",
+        alertsHeading: "Latest Alerts",
+        contactsHeading: "Emergency Contacts",
+        overlayTitle: "ARE YOU OKAY?",
+        overlaySub: "If you do not respond in 20 seconds, your family will be alerted.",
+        ok: "I'M OKAY",
+        help: "CALL HELP",
+        overlayNote: "For demo only: simulated SMS + call."
+      }
+    };
+
+    let lang = "ta";
+    let monitoring = false;
+    let fallActive = false;
+    let countdown = 20;
+    let countdownTimer = null;
+    let sensorTimer = null;
+    const maxFakeAlerts = 5;
+
+    // element refs
+    const heroTitle = document.getElementById("hero-title");
+    const heroSub = document.getElementById("hero-sub");
+    const statLabel = document.getElementById("stat-label");
+    const statMain = document.getElementById("stat-main");
+    const statSub = document.getElementById("stat-sub");
+    const monitorTitle = document.getElementById("monitor-title");
+    const monitorMain = document.getElementById("monitor-main");
+    const sensorLabel = document.getElementById("sensor-label");
+    const simModeLabel = document.getElementById("sim-mode-label");
+    const statusPill = document.getElementById("status-pill");
+    const statusText = document.getElementById("status-text");
+    const toggleBtn = document.getElementById("toggle-btn");
+    const toggleText = document.getElementById("toggle-text");
+    const testBtn = document.getElementById("test-btn");
+    const sensorValues = document.getElementById("sensor-values");
+    const familyTitle = document.getElementById("family-title");
+    const alertsHeading = document.getElementById("alerts-heading");
+    const contactsHeading = document.getElementById("contacts-heading");
+    const alertList = document.getElementById("alert-list");
+
+    const overlay = document.getElementById("fall-overlay");
+    const overlayTitle = document.getElementById("overlay-title");
+    const overlaySub = document.getElementById("overlay-sub");
+    const countdownDisplay = document.getElementById("countdown");
+    const okBtn = document.getElementById("ok-btn");
+    const helpBtn = document.getElementById("help-btn");
+    const okText = document.getElementById("ok-text");
+    const helpText = document.getElementById("help-text");
+    const overlayNote = document.getElementById("overlay-note");
+
+    // language handling
+    function applyLang() {
+      const L = t[lang];
+      heroTitle.textContent = L.heroTitle;
+      heroSub.textContent = L.heroSub;
+      statLabel.textContent = L.statLabel;
+      statMain.textContent = L.statMain;
+      statSub.textContent = L.statSub;
+      monitorTitle.textContent = L.monitorTitle;
+      monitorMain.textContent = monitoring ? L.monitorMainOn : L.monitorMainOff;
+      sensorLabel.textContent = L.sensorLabel;
+      simModeLabel.textContent = L.simMode;
+      statusText.textContent = monitoring ? L.statusOn : L.statusOff;
+      toggleText.textContent = monitoring ? L.toggleStop : L.toggleStart;
+      testText.textContent = L.test;
+      familyTitle.textContent = L.familyTitle;
+      alertsHeading.textContent = L.alertsHeading;
+      contactsHeading.textContent = L.contactsHeading;
+      overlayTitle.textContent = L.overlayTitle;
+      overlaySub.textContent = L.overlaySub;
+      okText.textContent = L.ok;
+      helpText.textContent = L.help;
+      overlayNote.textContent = L.overlayNote;
+    }
+
+    const testText = document.getElementById("test-text");
+    applyLang();
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyLang();
+      });
+    });
+
+    // monitoring logic
+    function startMonitoring() {
+      monitoring = true;
+      statusPill.classList.add("on");
+      applyLang();
+      if (!sensorTimer) {
+        sensorTimer = setInterval(simulateSensors, 120);
+      }
+    }
+    function stopMonitoring() {
+      monitoring = false;
+      statusPill.classList.remove("on");
+      applyLang();
+      clearInterval(sensorTimer);
+      sensorTimer = null;
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      if (monitoring) stopMonitoring();
+      else startMonitoring();
+    });
+
+    // sensor simulation
+    function simulateSensors() {
+      const ax = (Math.random() - 0.5) * 5;
+      const ay = (Math.random() - 0.5) * 5;
+      const az = (Math.random() - 0.5) * 5;
+      sensorValues.textContent = `X: ${ax.toFixed(2)}g   Y: ${ay.toFixed(
+        2
+      )}g   Z: ${az.toFixed(2)}g`;
+      const mag = Math.sqrt(ax * ax + ay * ay + az * az);
+      if (!fallActive && mag > 3 && Math.random() < 0.09) {
+        triggerFall();
+      }
+    }
+
+    testBtn.addEventListener("click", triggerFall);
+
+    function triggerFall() {
+      if (fallActive) return;
+      fallActive = true;
+      countdown = 20;
+      countdownDisplay.textContent = countdown;
+      overlay.classList.remove("hidden");
+      if (countdownTimer) clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        countdown--;
+        countdownDisplay.textContent = countdown;
+        if (countdown <= 0) {
+          clearInterval(countdownTimer);
+          sendAlert(true);
+          closeOverlay();
+        }
+      }, 1000);
+    }
+
+    function closeOverlay() {
+      fallActive = false;
+      overlay.classList.add("hidden");
+    }
+
+    function sendAlert(auto = false) {
+      const d = new Date();
+      const timeText = d.toLocaleTimeString();
+      const dateText = d.toLocaleDateString();
+      const lat = 12.9716 + (Math.random() - 0.5) * 0.01;
+      const lng = 77.5946 + (Math.random() - 0.5) * 0.01;
+      const div = document.createElement("div");
+      div.className = "alert-item";
+      div.innerHTML = `
+        <div>
+          <strong>${auto ? "🚨 Auto fall alert" : "📞 Manual SOS"}</strong><br/>
+          <small>${dateText} • ${timeText}</small>
+        </div>
+        <a href="https://maps.google.com/?q=${lat},${lng}" target="_blank">
+          <i class="fa-solid fa-location-dot"></i> Map
+        </a>
+      `;
+      alertList.prepend(div);
+      while (alertList.children.length > maxFakeAlerts) {
+        alertList.removeChild(alertList.lastChild);
+      }
+    }
+
+    okBtn.addEventListener("click", () => {
+      closeOverlay();
+    });
+    helpBtn.addEventListener("click", () => {
+      sendAlert(false);
+      closeOverlay();
+    });
+
+    // start with monitoring off, but you can auto-start:
+    // startMonitoring();
+  </script>
+</body>
+</html>
